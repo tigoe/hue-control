@@ -5,7 +5,7 @@
 
   This  UNFINISHED example is written to control a Hue switch or Ikea Trådfri switch
   to factory-reset a GE Link bulb. Put the bulb less than 30cm from your hub.
-  Then run the sketch. THe buld will be blinked 5 times.
+  Then run the sketch. THe bulb will be blinked 5 times.
   Once the bulb resets after 5 blinks,
   the sketch sends a touchlink request, then a search for new bulbs.
   After ten seconds, it sends the request for new bulbs. If everything
