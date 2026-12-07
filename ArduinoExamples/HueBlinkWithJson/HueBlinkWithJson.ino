@@ -19,12 +19,22 @@
   "xy":[0.4584,0.4100],"ct":156,"alert":"none",
   "colormode":"ct","reachable":true}
 
+  note: WiFi SSID and password are stored in arduino_secrets.h file.
+  If it is not present, add a new tab, call it "arduino_secrets.h" 
+  and add the following defines, and change to your own values:
+
+  #define SECRET_SSID "ssid"    
+  #define SECRET_PASS "password"
+  #define SECRET_HUBADDR "x.x.x.x"
+  #define SECRET_HUBUSER "username"
+  
+
    modified 2 Feb 2020
    by Tom Igoe (tigoe)
 */
 
-#include <SPI.h>
-#include <WiFiNINA.h>
+// #include <WiFiNINA.h>
+#include <WiFi.h>.      // use this for Nano ESP32
 //#include <WiFi101.h>  // use this for the MKR1000
 #include <ArduinoHttpClient.h>
 #include <Arduino_JSON.h>
@@ -49,7 +59,7 @@ void setup() {
     Serial.println(SECRET_SSID);
     // Connect to WPA/WPA2 network:
     WiFi.begin(SECRET_SSID, SECRET_PASS);
-    delay(2000);
+    delay(3000);
   }
 
   // you're connected now, so print out the data:
@@ -77,8 +87,8 @@ void loop() {
     lightState["on"] = false;
   }
 
-  sendRequest(20, lightState);   // turn light on
-  delay(1000);                  // wait 1 second
+  sendRequest(8, lightState);   // turn light on
+  delay(4000);                  // wait 5 seconds
 }
 
 void sendRequest(int light, JSONVar myState) {
